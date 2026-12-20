@@ -5,6 +5,7 @@ Tugas Besar **Analisis Kompleksitas Algoritma**, Semester Ganjil 2026/2027.
 Aplikasi web sederhana untuk mengukur kemiripan urutan posisi pemain antar dua tim sepak bola memakai algoritma **Longest Common Subsequence (LCS)**, lalu membandingkan **running time** versi iteratif dan rekursif pada berbagai ukuran input.
 
 ![Tampilan aplikasi_1](docs/screenshot.png) -->
+
 ![Tampilan aplikasi_2](docs/screenshot2.png) -->
 
 ## Anggota Kelompok Messi Pensiun
