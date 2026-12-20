@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Formation LCS Lab: Iteratif vs Rekursif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+<h1>Kemiripan formasi tim dengan LCS</h1>
+<p class="sub">Bandingkan running time LCS iteratif dan rekursif pada urutan posisi pemain dua tim, dari data pemain gaya FIFA.</p>
+</div>
+
+<main>
+<section class="card" aria-label="Pengaturan">
+<h2>Susun pertandingan</h2>
+<label>Algoritma</label>
+<div class="seg" role="radiogroup">
+<input type="radio" name="algo" id="a1" value="iter"><label for="a1">Iteratif</label>
+<input type="radio" name="algo" id="a2" value="rec"><label for="a2">Rekursif</label>
+<input type="radio" name="algo" id="a3" value="both" checked><label for="a3">Keduanya</label>
+</div>
+<label for="csv">Dataset Kaggle (file CSV, opsional)</label>
+<input type="file" id="csv" accept=".csv,text/csv">
+<p class="note" id="dsinfo">Belum ada dataset, jadi aplikasi memakai data simulasi formasi. File dibaca di browser dan tidak dikirim ke mana pun.</p>
+<button class="s" id="clr" hidden>Lepas dataset</button>
+<div id="grpwrap" hidden><label for="grp">Kelompokkan pemain per</label><select id="grp"></select></div>
+<label for="fa">Sumber Tim A</label><select id="fa"></select>
+<label for="fb">Sumber Tim B</label><select id="fb"></select>
+<label for="n">Ukuran input n (jumlah posisi per tim, 1 sampai 2000)</label>
+<input type="number" id="n" min="1" max="2000" value="11">
+<label for="series">Seri ukuran untuk benchmark</label>
+<input type="text" id="series" value="1,10,20,50,100,200,400,600,800,1000,1500">
+<div class="btns">
+<button class="p" id="run">Jalankan satu ukuran</button>
+<button class="p" id="bench">Jalankan benchmark seri</button>
+<button class="s" id="shuffle">Acak ulang data</button>
+</div>
+<div class="theory">
+<p><b>Iteratif:</b> tabel DP bottom-up, waktu O(n·m), memori O(n·m).</p>
+<p><b>Rekursif:</b> top-down dengan memoization, waktu O(n·m), kedalaman rekursi n+m.</p>
+<p>Rekursif murni tanpa memo bisa O(2^(n+m)), jadi tidak dipakai untuk ukuran besar.</p>
+</div>
+</section>
+
+<div class="col">
+<section class="card">
+<h2>Papan taktik</h2>
+<div class="sum" id="sum"></div>
+<svg id="board" class="board" viewBox="0 0 720 230" role="img" aria-label="Pencocokan posisi LCS antara Tim A dan Tim B"></svg>
+<div class="legend">
+<span><i style="background:var(--gk)"></i>Kiper</span><span><i style="background:var(--df)"></i>Bek</span>
+<span><i style="background:var(--md)"></i>Gelandang</span><span><i style="background:var(--at)"></i>Penyerang</span>
+<span>Garis putih = posisi yang cocok pada LCS</span>
+</div>
+<p class="note" id="boardnote">Pilih formasi dan tekan jalankan untuk melihat pencocokan posisi.</p>
+</section>
+
+<section class="card">
+<h2>Tabel running time</h2>
+<div class="wrap"><table>
+<thead><tr><th>n</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th><th>Rekursif / Iteratif</th><th>Panjang LCS</th><th>Kemiripan</th></tr></thead>
+<tbody id="tb"><tr><td colspan="6" class="empty">Belum ada hasil. Jalankan satu ukuran atau benchmark seri.</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="card">
+<h2>Grafik running time</h2>
+<svg id="chart" viewBox="0 0 640 330" width="100%" role="img" aria-label="Grafik running time terhadap ukuran input"></svg>
+<p class="note" id="ana">Kurva putus-putus adalah acuan c·n² yang dicocokkan ke titik terakhir algoritma iteratif.</p>
+</section>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
