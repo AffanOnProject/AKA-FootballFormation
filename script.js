@@ -1,12 +1,13 @@
 /* script.js
-   Isi berkas, berurutan dari atas:
-   1. Data posisi, formasi, dan pembangkit urutan simulasi
-   2. Algoritma LCS: lcsIter (iteratif) dan lcsRec (rekursif + memoization)
-   3. Penelusuran balik untuk mencari anggota LCS
-   4. Pengukuran running time (timeIt dan measure)
-   5. Penggambaran tabel, papan taktik, dan grafik SVG
-   6. Pembacaan dataset CSV Kaggle
-   7. Penghubung tombol dan inputan (event handler) */
+   Satu berkas berisi semua logika aplikasi. Peta bagian (nomor baris):
+   1.  Data posisi, formasi, pembangkit urutan simulasi ..... baris   11
+   2.  Pembacaan dataset CSV Kaggle ........................ baris   29
+   3A. ALGORITMA ITERATIF  (lcsIter, traceIter) ............ baris   82 sampai  132
+   3B. ALGORITMA REKURSIF  (lcsRec, traceRec) .............. baris  134 sampai  188
+   4.  Penghubung dan pengukuran running time ............... baris  190
+   5.  Tabel, papan taktik, dan grafik SVG ................. baris  205
+   6.  Penghubung tombol dan inputan (event handler) ....... baris  266
+   Cari kata "BAGIAN 3A" atau "BAGIAN 3B" untuk langsung ke kode algoritmanya. */
 const POS=['GK','CB','LB','RB','LWB','RWB','CDM','CM','CAM','LM','RM','LW','RW','ST','CF'];
 const GRP={GK:'gk',CB:'df',LB:'df',RB:'df',LWB:'df',RWB:'df',CDM:'md',CM:'md',CAM:'md',LM:'md',RM:'md',LW:'at',RW:'at',ST:'at',CF:'at'};
 const FORM={
@@ -78,23 +79,118 @@ const off=seed===7?0:seed%arr.length,o=new Uint8Array(n);for(let k=0;k<n;k++)o[k
 function srcLen(sel){if(sel.startsWith('f:'))return Infinity;return sel==='all'||sel==='allsort'?DS.all.length:DS.groups.get(sel.slice(2)).length}
 function tileNote(n){const t=[];for(const[id,nm]of[['fa','A'],['fb','B']]){const L=srcLen($(id).value);if(n>L)t.push(`Tim ${nm} hanya punya ${L} pemain di dataset, jadi urutannya diulang sampai n.`)}return t.length?t.join(' ')+' ':''}
 
-function lcsIter(a,b){const n=a.length,m=b.length,w=m+1,T=new Uint16Array((n+1)*w);
-for(let i=1;i<=n;i++){const ai=a[i-1],r=i*w,p=r-w;
-for(let j=1;j<=m;j++){T[r+j]=ai===b[j-1]?T[p+j-1]+1:(T[p+j]>T[r+j-1]?T[p+j]:T[r+j-1])}}
-return{len:T[n*w+m],get:(i,j)=>T[i*w+j]}}
+/* ==================================================================
+   BAGIAN 3A. ALGORITMA ITERATIF  (lcsIter, traceIter)
+   ALGORITMA ITERATIF: LCS dengan dynamic programming BOTTOM-UP.
 
-function lcsRec(a,b){const n=a.length,m=b.length,w=m+1,M=new Int16Array((n+1)*w).fill(-1);
-function f(i,j){if(i===n||j===m)return 0;const k=i*w+j;if(M[k]>=0)return M[k];
-let v;if(a[i]===b[j])v=1+f(i+1,j+1);else{const x=f(i+1,j),y=f(i,j+1);v=x>y?x:y}return M[k]=v}
-const len=f(0,0);return{len,f}}
+   Ide: isi tabel T dari ukuran kecil ke besar memakai dua perulangan bersarang.
+   T[i][j] = panjang LCS dari i huruf pertama urutan a dan j huruf pertama urutan b.
 
-function trace(a,b,algo){const A=[],B=[],n=a.length,m=b.length;
-if(algo==='iter'){const t=lcsIter(a,b);let i=n,j=m;
-while(i>0&&j>0){if(a[i-1]===b[j-1]){A.push(i-1);B.push(j-1);i--;j--}else if(t.get(i-1,j)>=t.get(i,j-1))i--;else j--}
-A.reverse();B.reverse()}
-else{const t=lcsRec(a,b);let i=0,j=0;
-while(i<n&&j<m){if(a[i]===b[j]){A.push(i);B.push(j);i++;j++}else if(t.f(i+1,j)>=t.f(i,j+1))i++;else j++}}
-return{A,B}}
+   Rumus:
+     T[i][j] = 0                              jika i = 0 atau j = 0
+     T[i][j] = T[i-1][j-1] + 1                jika a[i-1] = b[j-1]
+     T[i][j] = max(T[i-1][j], T[i][j-1])      jika berbeda
+
+   Kompleksitas: waktu O(n*m), ruang O(n*m). Tidak ada pemanggilan fungsi berulang,
+   jadi tidak ada risiko stack overflow. 
+   ================================================================== */
+
+function lcsIter(a, b) {
+  const n = a.length, m = b.length, w = m + 1;
+  // Tabel (n+1) x (m+1) disimpan sebagai array satu dimensi. Isi awal 0,
+  // jadi baris 0 dan kolom 0 (kasus dasar) otomatis sudah benar.
+  const T = new Uint16Array((n + 1) * w);
+
+  for (let i = 1; i <= n; i++) {            // perulangan baris
+    const ai = a[i - 1], r = i * w, p = r - w;   // r = awal baris i, p = awal baris i-1
+    for (let j = 1; j <= m; j++) {          // perulangan kolom
+      if (ai === b[j - 1]) {
+        T[r + j] = T[p + j - 1] + 1;        // cocok: ambil diagonal + 1
+      } else {
+        const atas = T[p + j], kiri = T[r + j - 1];
+        T[r + j] = atas > kiri ? atas : kiri;   // tidak cocok: ambil yang terbesar
+      }
+    }
+  }
+  // len = panjang LCS (pojok kanan bawah). get dipakai untuk penelusuran balik.
+  return { len: T[n * w + m], get: (i, j) => T[i * w + j] };
+}
+
+// Mencari posisi anggota LCS: mulai dari pojok kanan bawah tabel, bergerak MUNDUR.
+function traceIter(a, b) {
+  const t = lcsIter(a, b), A = [], B = [];
+  let i = a.length, j = b.length;
+  while (i > 0 && j > 0) {
+    if (a[i - 1] === b[j - 1]) { A.push(i - 1); B.push(j - 1); i--; j--; }
+    else if (t.get(i - 1, j) >= t.get(i, j - 1)) i--;
+    else j--;
+  }
+  A.reverse(); B.reverse();
+  return { A, B };
+}
+
+/* ----- AKHIR BAGIAN 3A (iteratif) ----- */
+
+/* ==================================================================
+   BAGIAN 3B. ALGORITMA REKURSIF  (lcsRec, traceRec)
+   ALGORITMA REKURSIF: LCS dengan pendekatan TOP-DOWN + MEMOIZATION.
+
+   Ide: fungsi f(i, j) menghitung panjang LCS dari SUFIKS a[i..] dan b[j..].
+   Fungsi memanggil dirinya sendiri untuk sub-masalah yang lebih kecil, dan hasilnya
+   disimpan di tabel memo supaya tiap sub-masalah hanya dihitung SEKALI.
+
+   Rumus:
+     f(i, j) = 0                              jika i = n atau j = m   (kasus dasar)
+     f(i, j) = 1 + f(i+1, j+1)                jika a[i] = b[j]
+     f(i, j) = max(f(i+1, j), f(i, j+1))      jika berbeda
+
+   Tanpa memo, jumlah pemanggilan tumbuh eksponensial (sekitar 2^(n+m)).
+   Dengan memo, hanya ada (n+1)*(m+1) sub-masalah, jadi waktu O(n*m).
+   Ruang: tabel memo O(n*m) + tumpukan panggilan sedalam hingga n+m,
+   sehingga input yang terlalu besar bisa membuat stack penuh (stack overflow). 
+   ================================================================== */
+
+function lcsRec(a, b) {
+  const n = a.length, m = b.length, w = m + 1;
+  // Tabel memo. Nilai -1 berarti "sub-masalah ini belum pernah dihitung".
+  const M = new Int16Array((n + 1) * w).fill(-1);
+
+  function f(i, j) {
+    if (i === n || j === m) return 0;        // kasus dasar: salah satu urutan habis
+    const k = i * w + j;
+    if (M[k] >= 0) return M[k];              // sudah pernah dihitung: pakai hasil simpanan
+    let v;
+    if (a[i] === b[j]) {
+      v = 1 + f(i + 1, j + 1);               // cocok: maju diagonal
+    } else {
+      const x = f(i + 1, j), y = f(i, j + 1);   // tidak cocok: coba dua kemungkinan
+      v = x > y ? x : y;
+    }
+    return (M[k] = v);                       // simpan sebelum dikembalikan
+  }
+
+  const len = f(0, 0);                       // mulai dari awal kedua urutan
+  return { len, f };
+}
+
+// Mencari posisi anggota LCS: mulai dari (0,0), bergerak MAJU memakai nilai memo.
+function traceRec(a, b) {
+  const t = lcsRec(a, b), n = a.length, m = b.length, A = [], B = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { A.push(i); B.push(j); i++; j++; }
+    else if (t.f(i + 1, j) >= t.f(i, j + 1)) i++;
+    else j++;
+  }
+  return { A, B };
+}
+
+/* ----- AKHIR BAGIAN 3B (rekursif) ----- */
+
+/* ===== BAGIAN 4. PENGHUBUNG DAN PENGUKURAN RUNNING TIME =====
+   timeIt dan measure memanggil lcsIter (bagian 3A) dan lcsRec (bagian 3B). */
+// trace memilih traceIter atau traceRec sesuai algoritma yang dipilih
+function trace(a,b,algo){return algo==='iter'?traceIter(a,b):traceRec(a,b)}
 
 function timeIt(fn,n){const reps=n<=50?200:n<=200?30:n<=600?8:3;fn();
 const t=performance.now();let res;for(let r=0;r<reps;r++)res=fn();return{ms:(performance.now()-t)/reps,res}}
