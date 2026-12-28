@@ -46,6 +46,28 @@ Pada aplikasi ini `n = m`, sehingga kompleksitas keduanya menjadi **O(n²)**.
 
 Rekursif murni tanpa memoization akan menjadi eksponensial (sekitar O(2^(n+m))) sehingga tidak praktis untuk ukuran input yang diuji. Karena itu versi rekursif yang dibandingkan memakai memoization.
 
+### Perbedaan kode iteratif dan rekursif
+
+Kode masing-masing ada di `script.js`, pada bagian yang terpisah: **BAGIAN 3A** (`lcsIter`, iteratif) dan **BAGIAN 3B** (`lcsRec`, rekursif). Cari kata "BAGIAN 3A" atau "BAGIAN 3B" di file tersebut.
+
+| Aspek | Iteratif (`lcsIter`, bagian 3A) | Rekursif (`lcsRec`, bagian 3B) |
+|---|---|---|
+| Arah penyelesaian | Bottom-up: dari urutan kosong ke urutan penuh | Top-down: dari urutan penuh turun ke urutan kosong |
+| Arti sel tabel | `T[i][j]` = LCS dari **prefiks** `a[0..i)` dan `b[0..j)` | `f(i, j)` = LCS dari **sufiks** `a[i..]` dan `b[j..]` |
+| Struktur kontrol | Dua perulangan `for` bersarang | Fungsi yang memanggil dirinya sendiri |
+| Kasus dasar | Baris 0 dan kolom 0 bernilai 0 dari isi awal array | `if (i === n \|\| j === m) return 0` |
+| Rumus saat cocok | `T[i-1][j-1] + 1` | `1 + f(i+1, j+1)` |
+| Rumus saat tidak cocok | `max(T[i-1][j], T[i][j-1])` | `max(f(i+1, j), f(i, j+1))` |
+| Penyimpanan | Tabel `Uint16Array` yang diisi semua selnya | Tabel memo `Int16Array`, awalnya `-1` (belum dihitung) |
+| Sub-masalah yang dihitung | Semua `(n+1)(m+1)` sel, urut | Hanya yang dibutuhkan dari `f(0,0)`, tidak urut |
+| Memori tambahan | Tidak ada | Tumpukan panggilan sedalam hingga `n+m` |
+| Risiko | Hampir tidak ada | Stack overflow pada `n` besar |
+| Overhead | Hanya akses array | Ditambah biaya pemanggilan fungsi |
+| Penelusuran balik anggota LCS | Dari pojok `(n, m)` mundur ke `(0, 0)` | Dari `(0, 0)` maju ke `(n, m)` |
+
+Kedua algoritma memakai rumus yang setara dan menghasilkan panjang LCS yang sama, dengan kompleksitas waktu O(n·m). Perbedaan running time datang dari konstanta, yaitu overhead pemanggilan fungsi dan pola akses memori, bukan dari kelas kompleksitas.
+
+
 ## Fitur Aplikasi
 
 1. **Antarmuka utama**: panel pengaturan, papan taktik, tabel, dan grafik.
