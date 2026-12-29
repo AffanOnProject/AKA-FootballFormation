@@ -4,16 +4,17 @@ Tugas Besar **Analisis Kompleksitas Algoritma**, Semester Ganjil 2026/2027.
 
 Aplikasi web sederhana untuk mengukur kemiripan urutan posisi pemain antar dua tim sepak bola memakai algoritma **Longest Common Subsequence (LCS)**, lalu membandingkan **running time** versi iteratif dan rekursif pada berbagai ukuran input dan tiga skenario data (normal, terbaik, terburuk).
 
-<!-- Ganti dengan screenshot aplikasi kalian, simpan di folder docs/ -->
-<!-- ![Tampilan aplikasi](docs/screenshot.png) -->
+<!-- ![Tampilan aplikasi](docs/screenshot1.png) -->
+
+<!-- ![Tampilan aplikasi](docs/screenshot2.png) -->
 
 ## Anggota Kelompok
 
 | Nama | NIM |
 |------|-----|
-| (isi nama anggota 1) | (isi NIM) |
-| (isi nama anggota 2) | (isi NIM) |
-| (isi nama anggota 3) | (isi NIM) |
+| Arfandika Syahputra     | 103012500267 |
+| Aura Putri Davina Hippy | 103012500345 |
+| Muhammad Affan Ramadhan | 103012500011 |
 
 ## Studi Kasus
 
