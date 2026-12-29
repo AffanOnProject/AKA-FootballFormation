@@ -9,36 +9,71 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- JUDUL HALAMAN -->
 <div class="top">
 <h1>Kemiripan formasi tim dengan LCS</h1>
 <p class="sub">Bandingkan running time LCS iteratif dan rekursif pada urutan posisi pemain dua tim, dari data pemain gaya FIFA.</p>
 </div>
 
 <main>
+
+<!-- PANEL KIRI: PENGATURAN -->
 <section class="card" aria-label="Pengaturan">
 <h2>Susun pertandingan</h2>
+
+<!-- Pilihan algoritma -->
 <label>Algoritma</label>
 <div class="seg" role="radiogroup">
 <input type="radio" name="algo" id="a1" value="iter"><label for="a1">Iteratif</label>
 <input type="radio" name="algo" id="a2" value="rec"><label for="a2">Rekursif</label>
 <input type="radio" name="algo" id="a3" value="both" checked><label for="a3">Keduanya</label>
 </div>
-<label for="csv">Dataset Kaggle (file CSV, opsional)</label>
+
+<!-- Sumber data: edisi FIFA bawaan (folder archive), data simulasi, atau unggah sendiri -->
+<label for="dsver">Dataset Kaggle · edisi FIFA</label>
+<select id="dsver" aria-describedby="dsinfo">
+<option value="sim">Data simulasi formasi (tanpa dataset)</option>
+<option value="archive/FIFA17_official_data.csv">FIFA 17</option>
+<option value="archive/FIFA18_official_data.csv">FIFA 18</option>
+<option value="archive/FIFA19_official_data.csv">FIFA 19</option>
+<option value="archive/FIFA20_official_data.csv">FIFA 20</option>
+<option value="archive/FIFA21_official_data.csv">FIFA 21</option>
+<option value="archive/FIFA22_official_data.csv" selected>FIFA 22</option>
+<option value="archive/FIFA23_official_data.csv">FIFA 23</option>
+<option value="upload" hidden>Berkas unggahan sendiri</option>
+</select>
+<label for="csv">Atau unggah CSV sendiri (opsional)</label>
 <input type="file" id="csv" accept=".csv,text/csv">
-<p class="note" id="dsinfo">Belum ada dataset, jadi aplikasi memakai data simulasi formasi. File dibaca di browser dan tidak dikirim ke mana pun.</p>
-<button class="s" id="clr" hidden>Lepas dataset</button>
+<p class="note" id="dsinfo" role="status" aria-live="polite">Memuat dataset FIFA 22…</p>
 <div id="grpwrap" hidden><label for="grp">Kelompokkan pemain per</label><select id="grp"></select></div>
+
+<!-- Skenario data untuk menguji kasus terbaik dan terburuk algoritma rekursif -->
+<label for="scn">Skenario data</label>
+<select id="scn">
+<option value="normal">Normal (sesuai sumber Tim A dan B)</option>
+<option value="best">Kasus terbaik rekursif (B identik dengan A)</option>
+<option value="worst">Kasus terburuk rekursif (tanpa kecocokan)</option>
+</select>
+
+<!-- Sumber urutan posisi tiap tim -->
 <label for="fa">Sumber Tim A</label><select id="fa"></select>
 <label for="fb">Sumber Tim B</label><select id="fb"></select>
+
+<!-- Ukuran input -->
 <label for="n">Ukuran input n (jumlah posisi per tim, 1 sampai 2000)</label>
 <input type="number" id="n" min="1" max="2000" value="11">
 <label for="series">Seri ukuran untuk benchmark</label>
 <input type="text" id="series" value="1,10,20,50,100,200,400,600,800,1000,1500">
+
+<!-- Tombol -->
 <div class="btns">
 <button class="p" id="run">Jalankan satu ukuran</button>
 <button class="p" id="bench">Jalankan benchmark seri</button>
 <button class="s" id="shuffle">Acak ulang data</button>
 </div>
+
+<!-- Ringkasan teori -->
 <div class="theory">
 <p><b>Iteratif:</b> tabel DP bottom-up, waktu O(n·m), memori O(n·m).</p>
 <p><b>Rekursif:</b> top-down dengan memoization, waktu O(n·m), kedalaman rekursi n+m.</p>
@@ -46,7 +81,10 @@
 </div>
 </section>
 
+<!-- PANEL KANAN: HASIL -->
 <div class="col">
+
+<!-- Papan taktik (diisi oleh renderBoard di script.js) -->
 <section class="card">
 <h2>Papan taktik</h2>
 <div class="sum" id="sum"></div>
@@ -59,6 +97,7 @@
 <p class="note" id="boardnote">Pilih formasi dan tekan jalankan untuk melihat pencocokan posisi.</p>
 </section>
 
+<!-- Tabel running time (diisi oleh renderTable) -->
 <section class="card">
 <h2>Tabel running time</h2>
 <div class="wrap"><table>
@@ -67,13 +106,16 @@
 </table></div>
 </section>
 
+<!-- Grafik running time dan teks analisis (diisi oleh renderChart) -->
 <section class="card">
 <h2>Grafik running time</h2>
 <svg id="chart" viewBox="0 0 640 330" width="100%" role="img" aria-label="Grafik running time terhadap ukuran input"></svg>
 <p class="note" id="ana">Kurva putus-putus adalah acuan c·n² yang dicocokkan ke titik terakhir algoritma iteratif.</p>
 </section>
+
 </div>
 </main>
+
 <script src="script.js"></script>
 </body>
 </html>

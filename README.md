@@ -2,19 +2,18 @@
 
 Tugas Besar **Analisis Kompleksitas Algoritma**, Semester Ganjil 2026/2027.
 
-Aplikasi web sederhana untuk mengukur kemiripan urutan posisi pemain antar dua tim sepak bola memakai algoritma **Longest Common Subsequence (LCS)**, lalu membandingkan **running time** versi iteratif dan rekursif pada berbagai ukuran input.
+Aplikasi web sederhana untuk mengukur kemiripan urutan posisi pemain antar dua tim sepak bola memakai algoritma **Longest Common Subsequence (LCS)**, lalu membandingkan **running time** versi iteratif dan rekursif pada berbagai ukuran input dan tiga skenario data (normal, terbaik, terburuk).
 
-![Tampilan aplikasi_1](docs/screenshot.png)
+<!-- Ganti dengan screenshot aplikasi kalian, simpan di folder docs/ -->
+<!-- ![Tampilan aplikasi](docs/screenshot.png) -->
 
-![Tampilan aplikasi_2](docs/screenshot2.png)
-
-## Anggota Kelompok Messi Pensiun
+## Anggota Kelompok
 
 | Nama | NIM |
 |------|-----|
-| Arfandika Syahputra     | 103012500267 |
-| Aura Putri Davina Hippy | 103012500345 |
-| Muhammad Affan Ramadhan | 103012500011 |
+| (isi nama anggota 1) | (isi NIM) |
+| (isi nama anggota 2) | (isi NIM) |
+| (isi nama anggota 3) | (isi NIM) |
 
 ## Studi Kasus
 
@@ -23,7 +22,7 @@ Aplikasi web sederhana untuk mengukur kemiripan urutan posisi pemain antar dua t
 **Masalah:** seberapa mirip susunan posisi pemain dua tim? Setiap tim direpresentasikan sebagai urutan kode posisi, misalnya `GK, LB, CB, CB, RB, CM, CDM, CM, LW, ST, RW`. Dua urutan itu dibandingkan dengan LCS: semakin panjang subsekuens bersama (urutan posisi yang sama dan tidak harus bersebelahan), semakin mirip pola formasi kedua tim.
 
 **Dataset:** [FIFA/Football Players Stats Dataset (Kaggle)](https://www.kaggle.com/datasets/bryanb/fifa-player-stats-database).
-Secara bawaan aplikasi memakai **data simulasi** yang dibentuk dari kode posisi FIFA dan lima formasi umum. File CSV dari Kaggle bisa diunggah langsung di aplikasi (lihat bagian [Memakai dataset Kaggle](#memakai-dataset-kaggle)).
+Aplikasi dapat memilih edisi FIFA 17 sampai FIFA 23 langsung dari dropdown (berkas CSV berada di folder `archive/`), memakai data simulasi formasi, atau menerima CSV yang diunggah sendiri.
 
 ## Algoritma
 
@@ -48,9 +47,9 @@ Rekursif murni tanpa memoization akan menjadi eksponensial (sekitar O(2^(n+m))) 
 
 ### Perbedaan kode iteratif dan rekursif
 
-Kode masing-masing ada di `script.js`, pada bagian yang terpisah: **BAGIAN 3A** (`lcsIter`, iteratif) dan **BAGIAN 3B** (`lcsRec`, rekursif). Cari kata "BAGIAN 3A" atau "BAGIAN 3B" di file tersebut.
+Kode masing-masing ada di `script.js`, pada bagian yang terpisah: **BAGIAN 5** (`lcsIter`, iteratif) dan **BAGIAN 6** (`lcsRec`, rekursif). Cari kata "BAGIAN 5" atau "BAGIAN 6" di file tersebut.
 
-| Aspek | Iteratif (`lcsIter`, bagian 3A) | Rekursif (`lcsRec`, bagian 3B) |
+| Aspek | Iteratif (`lcsIter`, bagian 5) | Rekursif (`lcsRec`, bagian 6) |
 |---|---|---|
 | Arah penyelesaian | Bottom-up: dari urutan kosong ke urutan penuh | Top-down: dari urutan penuh turun ke urutan kosong |
 | Arti sel tabel | `T[i][j]` = LCS dari **prefiks** `a[0..i)` dan `b[0..j)` | `f(i, j)` = LCS dari **sufiks** `a[i..]` dan `b[j..]` |
@@ -65,8 +64,7 @@ Kode masing-masing ada di `script.js`, pada bagian yang terpisah: **BAGIAN 3A** 
 | Overhead | Hanya akses array | Ditambah biaya pemanggilan fungsi |
 | Penelusuran balik anggota LCS | Dari pojok `(n, m)` mundur ke `(0, 0)` | Dari `(0, 0)` maju ke `(n, m)` |
 
-Kedua algoritma memakai rumus yang setara dan menghasilkan panjang LCS yang sama, dengan kompleksitas waktu O(n·m). Perbedaan running time datang dari konstanta, yaitu overhead pemanggilan fungsi dan pola akses memori, bukan dari kelas kompleksitas.
-
+Kedua algoritma memakai rumus yang setara dan menghasilkan panjang LCS yang sama, dengan kompleksitas waktu O(n·m). Perbedaan running time datang dari konstanta, yaitu overhead pemanggilan fungsi dan pola akses memori, bukan dari kelas kompleksitas yang berbeda.
 
 ## Fitur Aplikasi
 
@@ -76,7 +74,10 @@ Kedua algoritma memakai rumus yang setara dan menghasilkan panjang LCS yang sama
 4. **Tabel perbandingan running time** iteratif vs rekursif.
 5. **Grafik running time** beserta estimasi eksponen kompleksitas.
 
-Tambahan: unggah dataset CSV dari Kaggle, pilihan formasi simulasi, dan pengacakan data.
+Tambahan:
+- **Dataset bawaan**: pilih edisi FIFA 17 sampai 23 langsung dari dropdown, tanpa upload.
+- **Skenario data**: normal, kasus terbaik rekursif, dan kasus terburuk rekursif.
+- Unggah CSV sendiri (opsional), pilihan formasi simulasi, dan pengacakan data.
 
 ## Struktur Berkas
 
@@ -84,28 +85,59 @@ Tambahan: unggah dataset CSV dari Kaggle, pilihan formasi simulasi, dan pengacak
 .
 ├── index.html   # struktur halaman
 ├── style.css    # tampilan
-├── script.js    # algoritma LCS, pengukuran waktu, tabel, grafik, pembaca CSV
+├── script.js    # semua logika, dibagi 12 bagian bertanda (lihat peta di bagian atas file)
+├── archive/     # dataset Kaggle: FIFA17_official_data.csv sampai FIFA23_official_data.csv
 └── README.md
 ```
 
+Peta bagian `script.js`:
+
+| Bagian | Isi |
+|---|---|
+| 1 | Konstanta dan data dasar |
+| 2 | Data simulasi formasi |
+| 3 | Pembaca dataset CSV |
+| 4 | Pilihan sumber tim dan skenario data |
+| **5** | **Algoritma iteratif** (`lcsIter`, `traceIter`) |
+| **6** | **Algoritma rekursif** (`lcsRec`, `traceRec`) |
+| 7 | Penelusuran balik dan pengukuran running time |
+| 8 | Tabel running time |
+| 9 | Papan taktik |
+| 10 | Grafik dan analisis |
+| 11 | Alur jalannya aplikasi (satu ukuran dan benchmark) |
+| 12 | Pemuatan dataset, penghubung tombol, dan awal aplikasi |
+
 ## Cara Menjalankan
 
-Tidak perlu instalasi.
+Tidak perlu instalasi, tetapi dataset bawaan dibaca dengan `fetch`, sehingga halaman harus dibuka lewat **server** (bukan dengan klik ganda pada `index.html`).
 
-1. Unduh atau clone repository ini. Pastikan `index.html`, `style.css`, dan `script.js` berada dalam satu folder.
-2. Buka file `index.html` di browser (Chrome, Edge, Firefox, atau Safari).
+**Opsi 1, GitHub Pages:** buka *Settings → Pages*, pilih *Deploy from a branch*, pilih branch `main` dengan folder `/ (root)`, lalu simpan. Pastikan folder `archive/` ikut ter-upload.
+
+**Opsi 2, server lokal:** di folder proyek jalankan `python -m http.server 8000`, lalu buka `http://localhost:8000`.
+
+Jika `index.html` dibuka langsung dari folder (`file://`), browser memblokir pembacaan CSV bawaan. Aplikasi menampilkan pesan dan tetap berjalan dengan data simulasi. Kamu juga tetap bisa memakai tombol **unggah CSV**.
 
 Koneksi internet hanya dipakai untuk memuat font Google Fonts. Tanpa internet, aplikasi tetap berjalan dengan font bawaan.
 
-**Opsional, lewat GitHub Pages:** buka *Settings → Pages*, pilih *Deploy from a branch*, pilih branch `main` dengan folder `/ (root)`, lalu simpan.
+**Catatan ukuran berkas:** GitHub menolak berkas di atas 100 MB per file. Periksa ukuran CSV di folder `archive/` sebelum upload.
 
 ## Cara Memakai
 
-1. (Opsional) Unggah CSV dataset Kaggle.
-2. Pilih **Algoritma**.
-3. Pilih **Sumber Tim A** dan **Sumber Tim B**.
+1. Pilih **Algoritma**.
+2. Pilih **edisi FIFA** (dataset), atau pilih data simulasi, atau unggah CSV sendiri.
+3. Pilih **Skenario data**, lalu **Sumber Tim A** dan **Sumber Tim B**.
 4. Isi **Ukuran input n**, lalu tekan **Jalankan satu ukuran**. Atau isi **Seri ukuran untuk benchmark** (angka dipisah koma) dan tekan **Jalankan benchmark seri**.
 5. Baca hasil di papan taktik, tabel, dan grafik.
+
+## Skenario Data
+
+| Skenario | Isi data | Tujuan |
+|---|---|---|
+| **Normal** | Urutan Tim A dan B sesuai sumber yang dipilih | Kondisi umum |
+| **Kasus terbaik rekursif** | Tim B adalah salinan Tim A | Setiap posisi cocok, sehingga rekursif hanya menelusuri satu diagonal (n sub-masalah). Tabel memo tetap dialokasikan sebesar n·m |
+| **Kasus terburuk rekursif** | Tim A semua `GK`, Tim B semua `ST` | Tidak ada posisi yang cocok, sehingga rekursif menghitung seluruh n·m sub-masalah |
+
+Algoritma iteratif selalu mengisi seluruh n·m sel pada ketiga skenario, jadi waktunya hampir tidak berubah. Pada skenario terbaik dan terburuk, sumber Tim A atau B dikunci karena datanya dibuat oleh aplikasi.
 
 ## Cara Membaca Data di Aplikasi
 
@@ -142,11 +174,12 @@ Tanda `-` berarti algoritma itu tidak dipilih. Tulisan `stack penuh` berarti rek
 ### Grafik running time
 
 - **Sumbu X**: ukuran input `n`. **Sumbu Y**: waktu dalam milidetik.
-- **Garis biru/hijau**: iteratif. **Garis oranye**: rekursif. Arahkan kursor ke titik untuk melihat nilai tepatnya.
+- **Garis hijau**: iteratif. **Garis oranye**: rekursif. Arahkan kursor ke titik untuk melihat nilai tepatnya.
 - **Garis putus-putus abu-abu**: kurva acuan `c·n²`, dengan konstanta `c` dicocokkan ke titik terakhir algoritma iteratif. Jika kurva algoritma mengikuti garis ini, pertumbuhannya sesuai O(n²).
 
 ### Teks analisis di bawah grafik
 
+- **Skenario** yang sedang dipakai.
 - **Eksponen empiris**: kemiringan garis pada skala log-log (regresi untuk `n ≥ 50`). Karena `n = m`, nilai teoritisnya **2**. Hasil yang mendekati 2 mendukung klaim O(n·m).
 - **Rata-rata rekursif / iteratif**: selisih konstanta antara kedua algoritma. Selisih ini berasal dari overhead pemanggilan fungsi, bukan dari kelas kompleksitas yang berbeda.
 
@@ -158,30 +191,32 @@ Tanda `-` berarti algoritma itu tidak dipilih. Tulisan `stack penuh` berarti rek
 
 ## Memakai Dataset Kaggle
 
-1. Unduh dataset dari tautan Kaggle di atas, lalu pilih **satu** file CSV (satu versi/tahun).
-2. Klik **Dataset Kaggle (file CSV, opsional)** dan pilih file tersebut. File dibaca di browser dan tidak dikirim ke server mana pun.
-3. Aplikasi mendeteksi kolom posisi (misalnya `Best Position`, `Position`, atau `player_positions`), kolom klub, kolom negara, dan kolom `Overall`.
-4. Pemain dikelompokkan per **klub** atau **negara** (hanya kelompok dengan minimal 11 pemain). Pilih kelompok untuk Tim A dan Tim B, atau pilih **Semua pemain**.
-5. Urutan posisi diambil dari urutan baris pemain pada file. Jika `n` lebih besar dari jumlah pemain pada kelompok, urutan diulang sampai panjang `n` dan aplikasi menampilkan catatannya.
-6. Tombol **Lepas dataset** mengembalikan aplikasi ke data simulasi.
+**Dataset bawaan:** letakkan berkas CSV dari Kaggle di folder `archive/` dengan nama sesuai dropdown (`FIFA17_official_data.csv` sampai `FIFA23_official_data.csv`). Pilih edisi di dropdown **Dataset Kaggle**. Berkas hanya diambil saat edisinya dipilih, dan diproses di browser.
 
-Kode posisi seperti `LS`, `RS`, `LCB`, atau `RDM` disamakan ke posisi standar (`ST`, `CB`, `CDM`). Baris dengan posisi `SUB` atau `RES` dilewati.
+**Unggah sendiri:** pilih berkas lewat **Atau unggah CSV sendiri**. Dropdown akan menampilkan "Berkas unggahan sendiri". Untuk kembali ke data simulasi, pilih **Data simulasi formasi** di dropdown.
+
+Cara aplikasi membaca CSV:
+1. Mendeteksi kolom posisi (misalnya `Best Position`, `Position`, atau `player_positions`), kolom klub, kolom negara, dan kolom `Overall`.
+2. Membersihkan tag HTML pada kolom posisi bila ada, dan menyamakan kode seperti `LS`, `RS`, `LCB`, atau `RDM` ke posisi standar (`ST`, `CB`, `CDM`). Baris dengan posisi `SUB` atau `RES` dilewati.
+3. Mengelompokkan pemain per **klub** atau **negara** (hanya kelompok dengan minimal 11 pemain). Dua kelompok terbesar otomatis dipilih sebagai Tim A dan Tim B.
+4. Urutan posisi diambil dari urutan baris pemain pada file. Jika `n` lebih besar dari jumlah pemain pada kelompok, urutan diulang sampai panjang `n` dan aplikasi menampilkan catatannya. Pilihan **Semua pemain** memberi urutan yang jauh lebih panjang, cocok untuk benchmark dengan `n` besar.
 
 ## Data Simulasi
 
-Jika tidak ada dataset yang diunggah, urutan tiap tim dibentuk dari lineup 11 pemain sesuai formasi (4-3-3, 4-4-2, 3-5-2, 4-2-3-1, atau 3-4-3) yang diulang sepanjang `n`. Sebanyak 20% posisi diganti acak untuk meniru rotasi pemain. Seed bersifat tetap sehingga hasil bisa direproduksi, dan tombol **Acak ulang data** mengubah seed.
+Jika memakai data simulasi, urutan tiap tim dibentuk dari lineup 11 pemain sesuai formasi (4-3-3, 4-4-2, 3-5-2, 4-2-3-1, atau 3-4-3) yang diulang sepanjang `n`. Sebanyak 20% posisi diganti acak untuk meniru rotasi pemain. Seed bersifat tetap sehingga hasil bisa direproduksi, dan tombol **Acak ulang data** mengubah seed.
 
 ## Teknologi
 
 - HTML, CSS, dan JavaScript murni (tanpa framework dan tanpa library eksternal).
-- Grafik digambar dengan SVG yang dibuat langsung oleh JavaScript.
-- Kode dipisah menjadi tiga berkas: `index.html` (struktur halaman), `style.css` (tampilan), dan `script.js` (logika algoritma, pengukuran, tabel, dan grafik).
+- Grafik dan papan taktik digambar dengan SVG yang dibuat langsung oleh JavaScript.
+- Kode dipisah menjadi tiga berkas: `index.html` (struktur halaman), `style.css` (tampilan), dan `script.js` (logika). Di dalam `script.js`, kode dibagi 12 bagian bertanda, dengan algoritma iteratif (BAGIAN 5) dan rekursif (BAGIAN 6) yang dipisahkan jelas.
 
 ## Keterbatasan
 
 - Ukuran input dibatasi sampai 2000 karena kedalaman rekursi `n+m` dapat membuat stack browser penuh.
 - Algoritma rekursif memakai memoization, tidak rekursif murni.
 - Running time dipengaruhi kondisi perangkat dan beban browser saat pengukuran.
+- Dataset bawaan hanya bisa dimuat bila halaman dibuka lewat server.
 
 ## Referensi
 
